@@ -1,0 +1,532 @@
+{
+  "uuid": "06ef3fca-a3d6-49e8-a1e1-90b442c570d5",
+  "lastMigration": 33,
+  "name": "Giky API async task (synthetic)",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 43127,
+  "hostname": "127.0.0.1",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "ab4c979c-eb1f-452d-82e6-529460968789",
+      "type": "http",
+      "documentation": "Synthetic fixed payload and replay fixture.",
+      "method": "post",
+      "endpoint": "v1/tasks",
+      "responses": [
+        {
+          "uuid": "68745d2f-e76f-41a0-a016-29973bc70d28",
+          "body": "{\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"Use the synthetic Bearer mock-token.\",\n    \"retryable\": false\n  }\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "Only the dummy token is accepted",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "authorization",
+              "value": "Bearer mock-token",
+              "invert": true,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "ca45e058-b785-458a-99e8-85141f2de228",
+          "body": "{{setGlobalVar 'task_state' 'created'}}{\n  \"id\": \"27165f11-74c3-45da-8043-7f0fced53140\",\n  \"model\": \"mock-video\",\n  \"status\": \"queued\",\n  \"outputs\": [],\n  \"error_code\": null,\n  \"created_at\": \"2026-12-06T00:00:00Z\",\n  \"updated_at\": \"2026-12-06T00:00:00Z\",\n  \"billed_usd\": null\n}",
+          "latency": 0,
+          "statusCode": 202,
+          "label": "Accept fixture",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "idempotency-key",
+              "value": "mock-task-1234",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "body",
+              "modifier": "model",
+              "value": "mock-video",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "body",
+              "modifier": "operation",
+              "value": "fixture_video",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "body",
+              "modifier": "input.prompt",
+              "value": "blue square",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "global_var",
+              "modifier": "task_state",
+              "value": "created",
+              "invert": true,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "d3454530-a6bc-474b-84c7-4e08558d57ac",
+          "body": "{\n  \"id\": \"27165f11-74c3-45da-8043-7f0fced53140\",\n  \"model\": \"mock-video\",\n  \"status\": \"queued\",\n  \"outputs\": [],\n  \"error_code\": null,\n  \"created_at\": \"2026-12-06T00:00:00Z\",\n  \"updated_at\": \"2026-12-06T00:00:00Z\",\n  \"billed_usd\": null\n}",
+          "latency": 0,
+          "statusCode": 202,
+          "label": "Replay accepted fixture",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "idempotency-key",
+              "value": "mock-task-1234",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "body",
+              "modifier": "model",
+              "value": "mock-video",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "body",
+              "modifier": "operation",
+              "value": "fixture_video",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "body",
+              "modifier": "input.prompt",
+              "value": "blue square",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "global_var",
+              "modifier": "task_state",
+              "value": "created",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "662d732e-f97f-4db3-a67e-accf374686a3",
+          "body": "{\n  \"error\": {\n    \"code\": \"idempotency_conflict\",\n    \"message\": \"The sample key was accepted for a different fixture payload.\",\n    \"retryable\": false\n  }\n}",
+          "latency": 0,
+          "statusCode": 409,
+          "label": "Reuse key with alternate prompt",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "idempotency-key",
+              "value": "mock-task-1234",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "global_var",
+              "modifier": "task_state",
+              "value": "created",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "body",
+              "modifier": "model",
+              "value": "mock-video",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "body",
+              "modifier": "operation",
+              "value": "fixture_video",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "body",
+              "modifier": "input.prompt",
+              "value": "green square",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "32e0582f-538a-4133-8399-334a448bf104",
+          "body": "{\n  \"error\": {\n    \"code\": \"invalid_request\",\n    \"message\": \"Use the documented dummy key and sample payload.\",\n    \"retryable\": false\n  }\n}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Other input is outside the fixture",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "c8aa686f-f128-4851-8c48-828e33829874",
+      "type": "http",
+      "documentation": "Resume polling using the same synthetic ID.",
+      "method": "get",
+      "endpoint": "v1/tasks/:id",
+      "responses": [
+        {
+          "uuid": "db77d2c1-9fe7-4d12-b055-f2623087c3c4",
+          "body": "{\n  \"error\": {\n    \"code\": \"unauthorized\",\n    \"message\": \"Use the synthetic Bearer mock-token.\",\n    \"retryable\": false\n  }\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "Only the dummy token is accepted",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "authorization",
+              "value": "Bearer mock-token",
+              "invert": true,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "4bb32b79-4c28-447e-891c-5583fb00452a",
+          "body": "{\n  \"error\": {\n    \"code\": \"rate_limited\",\n    \"message\": \"Synthetic rate limit.\",\n    \"retryable\": true\n  }\n}",
+          "latency": 0,
+          "statusCode": 429,
+          "label": "Rate limit",
+          "headers": [
+            {
+              "key": "Retry-After",
+              "value": "5"
+            },
+            {
+              "key": "X-RateLimit-Remaining",
+              "value": "0"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "id",
+              "value": "27165f11-74c3-45da-8043-7f0fced53140",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "global_var",
+              "modifier": "task_state",
+              "value": "created",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "header",
+              "modifier": "x-mock-outcome",
+              "value": "rate-limit",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "f26117fa-a5ac-4183-b729-478337de3816",
+          "body": "{\n  \"error\": {\n    \"code\": \"service_unavailable\",\n    \"message\": \"Keep the synthetic task ID and retry the GET.\",\n    \"retryable\": true\n  }\n}",
+          "latency": 0,
+          "statusCode": 503,
+          "label": "Temporary unavailability",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "id",
+              "value": "27165f11-74c3-45da-8043-7f0fced53140",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "global_var",
+              "modifier": "task_state",
+              "value": "created",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "header",
+              "modifier": "x-mock-outcome",
+              "value": "unavailable",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "36545c3b-c287-437d-8708-3c9c69a7468b",
+          "body": "{\n  \"id\": \"27165f11-74c3-45da-8043-7f0fced53140\",\n  \"model\": \"mock-video\",\n  \"status\": \"succeeded\",\n  \"outputs\": [\n    \"http://127.0.0.1:43127/mock-fixture/output.txt\"\n  ],\n  \"error_code\": null,\n  \"created_at\": \"2026-12-06T00:00:00Z\",\n  \"updated_at\": \"2026-12-06T00:00:00Z\",\n  \"billed_usd\": null\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Task available",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "id",
+              "value": "27165f11-74c3-45da-8043-7f0fced53140",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "global_var",
+              "modifier": "task_state",
+              "value": "created",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "global_var",
+              "modifier": "poll_state",
+              "value": "seen",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "cae9b471-5405-4600-ac07-d1c135d67d17",
+          "body": "{{setGlobalVar 'poll_state' 'seen'}}{\n  \"id\": \"27165f11-74c3-45da-8043-7f0fced53140\",\n  \"model\": \"mock-video\",\n  \"status\": \"needs_review\",\n  \"outputs\": [],\n  \"error_code\": null,\n  \"created_at\": \"2026-12-06T00:00:00Z\",\n  \"updated_at\": \"2026-12-06T00:00:00Z\",\n  \"billed_usd\": null\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Requires review on first successful poll",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "params",
+              "modifier": "id",
+              "value": "27165f11-74c3-45da-8043-7f0fced53140",
+              "invert": false,
+              "operator": "equals"
+            },
+            {
+              "target": "global_var",
+              "modifier": "task_state",
+              "value": "created",
+              "invert": false,
+              "operator": "equals"
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "71dac165-ee05-4939-8976-0d3cc18ea73b",
+          "body": "{\n  \"error\": {\n    \"code\": \"not_found\",\n    \"message\": \"No matching synthetic task was created.\",\n    \"retryable\": false\n  }\n}",
+          "latency": 0,
+          "statusCode": 404,
+          "label": "Unknown task",
+          "headers": [],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "b01f0d8e-ca1c-4409-ab1c-3660d3f4ee5f",
+      "type": "http",
+      "documentation": "A placeholder output, with no generated media.",
+      "method": "get",
+      "endpoint": "mock-fixture/output.txt",
+      "responses": [
+        {
+          "uuid": "fce6691a-88c3-4c1f-93a0-b49e1ab13cfe",
+          "body": "Synthetic fixture only. No media was generated.\n",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Synthetic output",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "text/plain"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "ab4c979c-eb1f-452d-82e6-529460968789"
+    },
+    {
+      "type": "route",
+      "uuid": "c8aa686f-f128-4851-8c48-828e33829874"
+    },
+    {
+      "type": "route",
+      "uuid": "b01f0d8e-ca1c-4409-ab1c-3660d3f4ee5f"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": false,
+  "headers": [
+    {
+      "key": "Content-Type",
+      "value": "application/json"
+    }
+  ],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [],
+  "callbacks": []
+}
