@@ -1,9 +1,8 @@
 <div align="center">
   <a href="https://mockoon.com" alt="mockoon logo">
-    <img width="200" height="200" src="https://mockoon.com/images/logo-square-website.png">
+    <img width="200" height="200" src="https://mockoon.com/images/logo-square-app.png">
   </a>
   <br>
-  <a href="https://mockoon.com/download/"><img src="https://img.shields.io/badge/Download%20app-Go-green.svg?style=flat-square&colorB=1997c6"/></a>
   <a href="https://mockoon.com/"><img src="https://img.shields.io/badge/Website-Go-green.svg?style=flat-square&colorB=1997c6"/></a>
   <a href="https://mockoon.com/newsletter/"><img src="https://img.shields.io/badge/Newsletter-Subscribe-green.svg?style=flat-square"/></a>
   <br>
@@ -39,19 +38,131 @@ To run the mock samples with the [CLI](https://github.com/mockoon/cli) you can d
 
 `mockoon-cli start --data https://raw.githubusercontent.com/mockoon/mock-samples/main/mock-apis/data/giphycom.json`
 
+## Download the desktop application
+
+You can get Mockoon desktop's [latest release](https://github.com/mockoon/mockoon/releases/latest) directly from this repository or on the official [website](https://mockoon.com/download/). Mockoon desktop is also available through:
+
+MacOS:
+
+- [_Homebrew_](https://formulae.brew.sh/cask/mockoon): `brew install --cask mockoon`.
+
+Windows:
+
+- _winget_: `winget install mockoon`.
+- [_Chocolatey_](https://community.chocolatey.org/packages/mockoon): `choco install mockoon`.
+- [_Windows Store_](https://www.microsoft.com/en-us/p/mockoon/9pk8dmsn00jj)
+
+Linux:
+
+- [_Snap store_](https://snapcraft.io/mockoon): `snap install mockoon`.
+- [_AUR_](https://aur.archlinux.org/packages/mockoon-bin): `yay -S mockoon-bin`.
+
+## Install the CLI and Docker image
+
+Mockoon CLI is available as an [NPM package](https://www.npmjs.com/package/@mockoon/cli) and as an official [Docker image](https://hub.docker.com/r/mockoon/cli) (`mockoon/cli`). Please check our [CLI documentation](https://github.com/mockoon/mockoon/blob/main/packages/cli/README.md) and [Docker documentation](https://github.com/mockoon/mockoon/tree/main/packages/cli#docker-image) to learn how to install and use them.
+
+## Use in cloud functions and serverless environments
+
+To run Mockoon in cloud functions and serverless environments (AWS Lambda, Google Cloud Run, AWS Fargate, Azure Container Apps, etc.), we recommend running the official **[Mockoon CLI Docker image](https://hub.docker.com/r/mockoon/cli)** (`mockoon/cli`). Please check our [Docker documentation](https://github.com/mockoon/mockoon/tree/main/packages/cli#docker-image) for setup guides.
+
+> _Note: The legacy `@mockoon/serverless` package is deprecated. See the [serverless package documentation](https://github.com/mockoon/mockoon/blob/main/packages/serverless/README.md) for migration information._
+
+## Support us!
+
+Mockoon is proudly **independent** and **open-source**, maintained without external funding. We rely on both **sponsorships** and **Mockoon Pro licenses** to keep improving the project and building new features. A **big thank you** to the companies below for supporting our work and helping us grow (and all the [sponsors](https://github.com/mockoon/mockoon/blob/main/backers.md) who helped this project over time!):
+
+### Platinum
+
+<div align="center" style="margin-top:20px;margin-bottom:20px;">
+  <a href="https://github.blog/2023-04-12-github-accelerator-our-first-cohort-and-whats-next/">
+      <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://mockoon.com/images/sponsors/light/github.png">
+      <source media="(prefers-color-scheme: light)" srcset="https://mockoon.com/images/sponsors/github.png">
+      <img src="https://mockoon.com/images/sponsors/light/github.png" alt="GitHub logo" />
+      </picture>
+  </a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://localazy.com/register?ref=a9CiDC61gOac-azO">
+      <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://mockoon.com/images/sponsors/light/localazy.png">
+      <source media="(prefers-color-scheme: light)" srcset="https://mockoon.com/images/sponsors/localazy.png">
+      <img src="https://mockoon.com/images/sponsors/light/localazy.png" alt="Localazy logo" />
+      </picture>
+  </a><br/><br/>
+  <a href="https://serpapi.com/?utm_source=mockoon">
+      <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://mockoon.com/images/sponsors/light/serpapi.png">
+      <source media="(prefers-color-scheme: light)" srcset="https://mockoon.com/images/sponsors/serpapi.png">
+      <img src="https://mockoon.com/images/sponsors/light/serpapi.png" alt="SerpApi logo" />
+      </picture>
+  </a>
+</div>
+
+### Gold
+
+<div align="center" style="margin-top:20px;margin-bottom:20px;">
+  <a href="https://coderabbit.link/mockoon">
+      <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://mockoon.com/images/sponsors/light/coderabbit.png">
+      <source media="(prefers-color-scheme: light)" srcset="https://mockoon.com/images/sponsors/coderabbit.png">
+      <img src="https://mockoon.com/images/sponsors/light/coderabbit.png" alt="CodeRabbit logo" />
+      </picture>
+  </a><br/><br/><a href="https://www.testmuai.com/?utm_medium=sponsor&utm_source=mockoon">
+      <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://mockoon.com/images/sponsors/light/testmuai.png">
+      <source media="(prefers-color-scheme: light)" srcset="https://mockoon.com/images/sponsors/testmuai.png">
+      <img src="https://mockoon.com/images/sponsors/light/testmuai.png" alt="TestMu AI logo" />
+      </picture>
+  </a>
+</div>
+
+### Silver
+
+<div align="center" style="margin-top:20px;margin-bottom:20px;">  
+  <a href="https://www.emqx.io/">  
+      <img src="https://mockoon.com/images/sponsors/emqx.png" alt="emqx logo" />
+  </a>
+</div>
+
+If you'd like to **support Mockoon** as well, you can **become a sponsor** or **purchase Mockoon Pro licenses**. Every contribution helps keep the project alive and evolving. Thank you!
+
+<div align="center" style="margin-top:20px;margin-bottom:20px;">
+<a href="https://github.com/sponsors/mockoon"><img src="https://mockoon.com/images/sponsors-btn.png" width="250" alt="sponsor button" /></a>
+</div>
+
+## Discover Mockoon Pro
+
+Mockoon Pro is a private, self-hosted platform for teams that need to keep their API mocking workflows and data under their control:
+
+- [Deploy on-premises, in a private cloud, or on an isolated network](https://mockoon.com/pro/docs/self-hosting/installation/)
+- [Synchronize data and collaborate in real time](https://mockoon.com/pro/docs/features/data-synchronization-team-collaboration/)
+- [Deploy and manage mock API instances](https://mockoon.com/pro/docs/features/api-mock-deployments/)
+- [Use the embedded web application](https://mockoon.com/pro/docs/clients/embedded-web-application/)
+- [Manage users with local authentication or OIDC SSO](https://mockoon.com/pro/docs/administration/authentication/)
+- [Review administrative and workspace events in the audit trail](https://mockoon.com/pro/docs/administration/audit-trail/)
+
+Start a free trial or learn more about [Mockoon Pro](https://mockoon.com/pro/).
+
+<div align="center" style="margin-top:20px;margin-bottom:20px;">
+<a href="https://mockoon.com/pro/"><img src="https://mockoon.com/images/pro-btn.png" width="250" alt="pro button" /></a>
+</div>
+
+## Mockoon's documentation
+
+You will find Mockoon's [documentation](https://mockoon.com/docs/latest/about/) on the official website. It covers Mockoon's most complex features. Feel free to contribute or ask for new topics to be covered.
+
+## Changelogs
+
+You will find Mockoon applications [changelogs](https://mockoon.com/releases/) on the official website.
+
 ## Support/feedback
 
-You can discuss all things related to Mockoon, and ask for help, on the [official community](https://github.com/mockoon/mockoon/discussions). It's also a good place to discuss bugs and feature requests before opening an issue on this repository.
+You can discuss all things related to Mockoon and ask for help on the [official community](https://github.com/mockoon/mockoon/discussions). It's also a good place to discuss bugs and feature requests before opening an issue on this repository.
 
 ## Contributing
 
-If you are interested in contributing to Mockoon website and documentation, please take a look at the [contributing guidelines](https://github.com/mockoon/mockoon.com/blob/main/CONTRIBUTING.md).
+If you are interested in contributing to Mockoon, please take a look at the [contributing guidelines](https://github.com/mockoon/mockoon/blob/main/CONTRIBUTING.md).
 
 Please also take a look at our [Code of Conduct](https://github.com/mockoon/.github/blob/main/CODE_OF_CONDUCT.md).
-
-## Documentation
-
-You will find Mockoon's [documentation](https://mockoon.com/docs/latest/) on the official website. It covers Mockoon's most complex features. Feel free to contribute or ask for new topics to be covered.
 
 ## Roadmap
 
